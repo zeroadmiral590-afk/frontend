@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mini App</title>
+</head>
+<body>
+  <h2 id="user"></h2>
+  <button onclick="sendData()">Send to backend</button>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+
+    const user = tg.initDataUnsafe.user;
+
+    document.getElementById("user").innerText =
+      "Salom " + (user?.first_name || "Guest");
+
+    function sendData() {
+      fetch("http://localhost:3000/api", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          name: user?.first_name || "Guest"
+        })
+      })
+      .then(res => res.json())
+      .then(data => alert(data.message))
+      .catch(err => alert("Xatolik: " + err));
+    }
+  </script>
+</body>
+</html>
